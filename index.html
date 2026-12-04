@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <title>QR Code System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/generator.js" defer></script>
+  <script src="js/scanner.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">QR</div>
+        <div><strong>QR CODE</strong><span>SYSTEM</span></div>
+      </div>
+      <div class="sidebar-label">MENU UTAMA</div>
+      <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-link" data-page="scanner"><span>▦</span> QR Scanner</button>
+      <button class="nav-link" data-page="generator"><span>▣</span> QR Generator</button>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <div><strong>System Ready</strong><small>Mode tanpa database</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">QR MANAGEMENT PLATFORM</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="top-tag"><span class="status-dot"></span> ONLINE</div>
+      </header>
+
+      <section class="page active" id="dashboard-page">
+        <div class="welcome-card">
+          <div>
+            <p class="eyebrow light">WELCOME TO</p>
+            <h2>QR Code System</h2>
+            <p class="welcome-copy">Satu tempat untuk membuat dan membaca QR Code siswa dengan mudah.</p>
+            <button class="button button-light" data-go="scanner">Mulai Scan <span>→</span></button>
+          </div>
+          <div class="hero-qr" aria-hidden="true">
+            <div class="fake-qr"><i></i><i></i><i></i><b></b><b></b><b></b><em></em></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Fitur Sistem</h2></div></div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">▦</div>
+            <h3>QR Scanner</h3>
+            <p>Pindai QR Code menggunakan kamera perangkat dan lihat identitas yang tersimpan.</p>
+            <button class="text-button" data-go="scanner">Buka Scanner →</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">▣</div>
+            <h3>QR Generator</h3>
+            <p>Buat QR Code berdasarkan nama dan kelas, lalu unduh sebagai gambar.</p>
+            <button class="text-button" data-go="generator">Buat QR Code →</button>
+          </article>
+        </div>
+        <div class="notice"><strong>Informasi:</strong> Data nama dan kelas disimpan di dalam QR Code, bukan di server. Siapa pun yang memindai QR tersebut dapat membaca isi datanya.</div>
+      </section>
+
+      <section class="page" id="scanner-page">
+        <div class="section-heading"><div><p class="eyebrow">CAMERA DETECTION</p><h2>QR Code Scanner</h2><p class="muted">Arahkan kamera ke QR Code untuk membaca identitas.</p></div></div>
+        <div class="scanner-layout">
+          <article class="panel">
+            <div class="panel-heading"><div><h3>Camera Scanner</h3><p class="muted">Izinkan akses kamera saat diminta browser.</p></div><span class="live-pill">● LIVE</span></div>
+            <div id="reader" class="reader"><div class="reader-placeholder"><div class="scan-symbol">▦</div><p>Kamera belum diaktifkan</p><small>Tekan tombol Mulai Kamera</small></div></div>
+            <div class="button-row">
+              <button class="button button-primary" id="start-scan">Mulai Kamera</button>
+              <button class="button button-secondary" id="stop-scan" disabled>Hentikan</button>
+            </div>
+            <p class="helper-text" id="scanner-status" role="status">Status: menunggu kamera.</p>
+          </article>
+          <article class="panel result-panel">
+            <div class="panel-heading"><div><h3>Hasil Pemindaian</h3><p class="muted">Identitas dari QR Code</p></div><span class="result-icon">✓</span></div>
+            <div id="empty-result" class="empty-result"><div>▤</div><strong>Belum ada hasil</strong><span>Hasil scan akan muncul di sini.</span></div>
+            <div id="scan-result" class="scan-result hidden">
+              <div class="success-banner">✓ QR Code berhasil dibaca</div>
+              <div class="identity-avatar" id="result-initial">S</div>
+              <p class="eyebrow">NAMA SISWA</p><h2 id="result-name">-</h2>
+              <p class="eyebrow class-label">KELAS</p><div class="class-chip" id="result-class">-</div>
+              <button class="button button-secondary full-width" id="clear-result">Bersihkan Hasil</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="generator-page">
+        <div class="section-heading"><div><p class="eyebrow">CREATE QR CODE</p><h2>QR Code Generator</h2><p class="muted">Masukkan identitas untuk membuat QR Code baru.</p></div></div>
+        <div class="generator-layout">
+          <article class="panel">
+            <div class="panel-heading"><div><h3>Data Identitas</h3><p class="muted">Isi informasi dengan benar.</p></div></div>
+            <form id="generator-form">
+              <label for="student-name">Nama Lengkap</label>
+              <input id="student-name" type="text" placeholder="Contoh: Ahmad Rizki" maxlength="80" autocomplete="name" required>
+              <label for="student-class">Kelas</label>
+              <input id="student-class" type="text" placeholder="Contoh: X-7" maxlength="30" required>
+              <button class="button button-primary full-width generate-button" type="submit">Generate QR Code <span>→</span></button>
+            </form>
+            <p class="helper-text">QR Code berisi nama dan kelas dalam format data sistem ini.</p>
+          </article>
+          <article class="panel qr-preview-panel">
+            <div class="panel-heading"><div><h3>QR Code Preview</h3><p class="muted">Hasil QR Code akan tampil di bawah.</p></div></div>
+            <div id="qr-placeholder" class="qr-placeholder"><div>▣</div><strong>QR Code belum dibuat</strong><span>Lengkapi formulir terlebih dahulu.</span></div>
+            <div id="qr-output" class="qr-output hidden">
+              <div id="qrcode"></div>
+              <h3 id="qr-name">-</h3><p id="qr-class" class="muted">-</p>
+              <button class="button button-primary full-width" id="download-qr" type="button">Unduh QR Code ↓</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">QR CODE SYSTEM <span>•</span> Simple, Secure & Efficient</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
